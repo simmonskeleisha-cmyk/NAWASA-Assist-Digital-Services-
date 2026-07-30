@@ -156,7 +156,7 @@ st.markdown("""
         margin: 8px 0;
     }
 </style>
-""", unsafe_allow_html=p=True)
+""", unsafe_allow_html=True)
 
 # ---------------------------------------------------------
 # Session State Initialization
@@ -188,7 +188,6 @@ st.markdown("""
 # Sidebar: Quick Info & Office Details
 # ---------------------------------------------------------
 with st.sidebar:
-    st.image("https://www.nawasa.gd/templates/nawasa/images/logo.png", width=220) if False else None
     st.markdown("<h3 style='color: #0678FF;'>Contact & Hours</h3>", unsafe_allow_html=True)
     
     st.markdown("""
