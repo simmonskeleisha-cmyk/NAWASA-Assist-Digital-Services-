@@ -16,10 +16,8 @@ st.set_page_config(
 # ==========================================
 custom_css = """
 <style>
-    /* Import Web Fallback Fonts matching Halis & Parlour Pro */
     @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap');
 
-    /* Color Variables: White, #0678ff, #4a8ae0, #fe8b02 */
     :root {
         --bg-white: #FFFFFF;
         --blue-primary: #0678ff;
@@ -29,7 +27,6 @@ custom_css = """
         --font-sub: 'Parlour Pro', 'Playfair Display', serif;
     }
 
-    /* Main Page Background with Soft Water Ripple Motifs */
     .stApp {
         background-color: var(--bg-white);
         background-image: 
@@ -40,13 +37,11 @@ custom_css = """
         color: #2c3e50;
     }
 
-    /* Custom Header Styles */
     h1, h2, h3 {
         font-family: var(--font-sub) !important;
         color: var(--blue-primary) !important;
     }
 
-    /* Hero Banner Card */
     .hero-card {
         background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
         border-left: 6px solid var(--blue-primary);
@@ -63,7 +58,6 @@ custom_css = """
         margin-top: 4px;
     }
 
-    /* Notification Safety Helmet Badge */
     .helmet-badge {
         display: inline-flex;
         align-items: center;
@@ -76,7 +70,6 @@ custom_css = """
         border: 1px solid rgba(6, 120, 255, 0.2);
     }
 
-    /* Core Values Container */
     .core-values-box {
         background-color: #fafbfc;
         border: 1px solid #e1e8ed;
@@ -98,14 +91,12 @@ custom_css = """
         margin-bottom: 6px;
     }
 
-    /* Chat UI Enhancement */
     .stChatMessage {
         border-radius: 12px !important;
         padding: 12px 18px !important;
         margin-bottom: 10px !important;
     }
     
-    /* Quick Action Pills */
     .stButton>button {
         border-radius: 20px;
         border: 1px solid var(--blue-soft);
@@ -136,7 +127,6 @@ HELMET_SVG = """
 # ==========================================
 # 4. KNOWLEDGE BASE & MULTILINGUAL ENGINE
 # ==========================================
-# Core NAWASA Knowledge Base sourced from official records
 KNOWLEDGE_BASE = {
     "office_hours_contacts": {
         "en": (
@@ -295,7 +285,6 @@ KNOWLEDGE_BASE = {
 def get_bot_response(user_text, selected_lang):
     text_lower = user_text.lower()
     
-    # Keyword detection for intent
     is_leak_outage = any(kw in text_lower for kw in [
         "leak", "burst", "pipe", "outage", "no water", "cut off", "flooding", "emergency",
         "doh have no water", "pipe bust", "water gone", "fuite", "coupure", "fuga", "corte"
@@ -319,7 +308,6 @@ def get_bot_response(user_text, selected_lang):
         "horaires", "horario", "donde"
     ])
 
-    # Mapping intent to KB key
     if is_leak_outage:
         key = "leaks_outages"
     elif is_disconnection_plan:
@@ -331,7 +319,6 @@ def get_bot_response(user_text, selected_lang):
     elif is_contact:
         key = "office_hours_contacts"
     else:
-        # Generic helpful default response based on language selection
         defaults = {
             "en": "I can assist you with NAWASA services including bill payments, payment plans, reporting leaks or water outages, meter readings, estimated bills, and office locations/hours. How may I help you today?",
             "gd": "Ah ready to help you with any NAWASA queries — bill payments, payment plans, reporting pipe busts or outages, meter readings, or office hours. What you'd like to check today?",
@@ -342,14 +329,11 @@ def get_bot_response(user_text, selected_lang):
 
     return KNOWLEDGE_BASE[key].get(selected_lang, KNOWLEDGE_BASE[key]["en"])
 
-
 # ==========================================
 # 6. APP UI & SIDEBAR NAVIGATION
 # ==========================================
-
-# Sidebar Settings
 with st.sidebar:
-    st.image("https://www.nawasa.gd/templates/nawasa/images/logo.png", use_column_width=True, error_bad_large_file=False)
+    st.image("https://www.nawasa.gd/templates/nawasa/images/logo.png", use_container_width=True)
     st.markdown("### 🌐 Language / Idioma / Langue")
     
     lang_choice = st.selectbox(
@@ -367,7 +351,6 @@ with st.sidebar:
 
     st.markdown("---")
     
-    # Status Helmet Badge Notification
     st.markdown(
         f"""
         <div style="background-color: #f0f7ff; padding: 12px; border-radius: 8px; border: 1px solid #cce3ff;">
@@ -393,8 +376,6 @@ with st.sidebar:
 # ==========================================
 # 7. MAIN LANDING PAGE HERO SECTION
 # ==========================================
-
-# Hero Banner
 st.markdown(
     f"""
     <div class="hero-card">
@@ -417,7 +398,6 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-# Core Values Section
 with st.expander("🏛️ View NAWASA Core Values", expanded=False):
     st.markdown(
         """
@@ -434,13 +414,10 @@ with st.expander("🏛️ View NAWASA Core Values", expanded=False):
 # ==========================================
 # 8. INTERACTIVE CHAT INTERFACE
 # ==========================================
-
 st.markdown("---")
 
-# Initialize Chat Session State
 if "messages" not in st.session_state:
     st.session_state.messages = []
-    # Initial localized welcome message
     welcome_msgs = {
         "en": "Hello! Welcome to NAWASA Customer Care. How can I assist you today with bills, payments, outage reports, or meter readings?",
         "gd": "Mornin/Evening! Welcome to NAWASA. How ah could help you today with your bill, water outage, pipe bust, or payment plan?",
@@ -452,7 +429,6 @@ if "messages" not in st.session_state:
         "content": welcome_msgs[current_lang]
     })
 
-# Render Quick Action Pills
 st.markdown("##### 💡 Suggested Questions:")
 cols = st.columns(4)
 btn_pressed_query = None
@@ -461,24 +437,19 @@ for i, query in enumerate(quick_queries.get(current_lang, quick_queries["en"])):
     if cols[i].button(query, key=f"quick_btn_{i}"):
         btn_pressed_query = query
 
-# Display Chat History
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
-# User Input Processing (via Chat Input or Quick Action Buttons)
 user_prompt = st.chat_input("Ask a question about NAWASA services, bills, leaks...") or btn_pressed_query
 
 if user_prompt:
-    # Append User Message
     st.session_state.messages.append({"role": "user", "content": user_prompt})
     with st.chat_message("user"):
         st.markdown(user_prompt)
 
-    # Generate Response
     bot_reply = get_bot_response(user_prompt, current_lang)
     
-    # Append Assistant Message
     st.session_state.messages.append({"role": "assistant", "content": bot_reply})
     with st.chat_message("assistant"):
         st.markdown(bot_reply)
